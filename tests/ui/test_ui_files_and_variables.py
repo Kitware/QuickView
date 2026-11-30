@@ -274,8 +274,10 @@ def test_group_tabs(loaded):
     lev_chip = chips.filter(has_text="time, lev, ncol")
     expect(lev_chip).to_contain_text("2")
 
-    lev_chip.click()  # sets the filter to that group
-    expect(panel(loaded).get_by_placeholder("Filter")).to_have_value("time, lev, ncol")
+    lev_chip.click()  # sets a strict (quoted) filter to that group
+    expect(panel(loaded).get_by_placeholder("Filter")).to_have_value(
+        '"time, lev, ncol"'
+    )
     assert {"T", "U"} <= set(listed(loaded))
     lev_chip.click()  # second click clears it
     expect(panel(loaded).get_by_placeholder("Filter")).to_have_value("")
@@ -286,11 +288,6 @@ def test_group_tabs(loaded):
     expect(chips).to_have_count(1)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="the group tab sets an unquoted (fuzzy) filter, so 'time, lev, ncol' "
-    "also lists variables of the 'time, ilev, ncol' group",
-)
 def test_group_tab_lists_only_that_group(loaded):
     loaded.set_state(variables_selected=["T", "OMEGA"])
     panel(loaded).locator(".v-chip").filter(has_text="time, lev, ncol").click()
