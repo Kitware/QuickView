@@ -13,7 +13,7 @@ from playwright.sync_api import expect
 from e3sm_quickview import __version__
 
 TOOLBAR_ICONS = {
-    "QuickView icon": None,
+    "QuickView": None,
     "Auto zoom": "mdi-fit-to-page-outline",
     "State Import/Export": "mdi-folder-arrow-left-right-outline",
     "File loading": "mdi-file-upload-outline",
@@ -28,14 +28,22 @@ TOOLBAR_ICONS = {
 }
 
 
-def button_name(cell):
-    return re.sub(r"\*\*|\(toggle\)", "", cell).strip()
+def toolbar_doc_table(doc_table):
+    """(tooltip, mdi icon or None) of each row of the ui_overview.md table."""
+    rows = doc_table("ui_overview.md", "Icon")
+    return [
+        (
+            r[1].replace("**", "").strip(),
+            m.group(1) if (m := re.search(r'MdiIcon name="([^"]+)"', r[0])) else None,
+        )
+        for r in rows
+    ]
 
 
 def test_toolbar_buttons_match_the_doc_table(app, doc_table):
-    """Same buttons, same order, same names as the table in ui_overview.md."""
-    documented = [button_name(r[0]) for r in doc_table("ui_overview.md", "Button")]
-    assert documented == list(TOOLBAR_ICONS)
+    """Same buttons, same order, same names and icons as ui_overview.md."""
+    assert toolbar_doc_table(doc_table) == list(TOOLBAR_ICONS.items())
+    documented = list(TOOLBAR_ICONS)
 
     app.press("h")  # expanded toolbar shows the names
     items = app.page.locator(".qv-main-toolbar-buttons > .v-list > .v-list-item")
@@ -67,7 +75,7 @@ def test_help_page_is_shown_while_no_variable_is_selected(loaded):
     """It summarizes the toolbar buttons and the keyboard shortcuts."""
     main = loaded.page.locator(".v-main")
     for name in TOOLBAR_ICONS:
-        if name != "QuickView icon":
+        if name != "QuickView":
             expect(main.get_by_text(name, exact=True).first).to_be_visible()
     expect(main.locator(".v-hotkey").first).to_be_visible()
     loaded.load_variables("T")
