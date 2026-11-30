@@ -154,16 +154,16 @@ screenshots:
   - name: single_view_pop-up_panel.png
     page: individual_views.md
     state: quickview-state_single_view_pop-up_panel.json
-    viewport: [1300, 680]
+    viewport: [1200, 500]
+    frame: true
     steps:
+      - eval: "() => { document.documentElement.style.fontSize = '120%'; }"
       - set: { active_tools: [] }
       - click: ".v-card[data-field-name='PBLH'] img"
-      - wait_for: ".v-overlay--active .v-card"
+      - wait_for: ".v-overlay--active .v-card button:has(.mdi-close)"
+      - mouse: [8, 8]
     clip: viewport
-
-  - name: linear_log_icons.png
-    page: individual_views.md
-    icons: [mdi-stairs, mdi-math-log, mdi-sine-wave]
+    highlight: ".v-overlay--active .v-card button:has(.mdi-close)"
 
   - name: delta_difference_mode.png
     page: individual_views.md
