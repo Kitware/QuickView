@@ -39,10 +39,11 @@ for QuickCompare and SiteView.
 The checks differ by tool.
 - QuickView and QuickCompare install the package and run the application's
  `--help` command as a basic startup check.
-- QuickView also runs its `pytest` suite under `tests/`, for example the state
- file save/load round trip on a small generated dataset. The install, startup check,
- and tests run on Python 3.13 and 3.14, using `quickview-env.yml` with the Python
- version replaced.
+- QuickView also runs its `pytest` suite under `tests/`, which checks the application
+ flow described in the QuickView user guide on small generated datasets, both
+ headless and in a browser (Chromium driven by Playwright, under `tests/ui/`).
+ The install, startup check, and tests run on Python 3.13 and 3.14, using
+ `quickview-env.yml` with the Python version replaced.
 - QuickView also runs all [pre-commit](https://pre-commit.com/) hooks
  (ruff, prettier, codespell, and others defined in `.pre-commit-config.yaml`)
  on the whole repository in a separate `pre-commit` job.

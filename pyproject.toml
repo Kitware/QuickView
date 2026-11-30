@@ -46,6 +46,7 @@ dev = [
     "pytest >=6",
     "pytest-asyncio",
     "pytest-cov >=3",
+    "playwright",
 ]
 
 [project.scripts]
@@ -92,6 +93,9 @@ packages = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "ui: browser tests driven with Playwright (tests/ui, skipped without it)",
+]
 
 
 [tool.ruff.lint.per-file-ignores]
