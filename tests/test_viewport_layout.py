@@ -76,12 +76,6 @@ def test_auto_columns_when_ungrouped(with_views):
     assert set(with_views(scenario).values()) == {auto_size_to_col(len(VARIABLES))}
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=KeyError,
-    reason="apply_size(0) still looks up the legacy 's'/'m'/'i' variable types "
-    "when views are grouped, so the Auto layout (key 0) fails",
-)
 def test_auto_columns_per_group_when_grouped(with_views):
     """Key `0` with grouped views: the column count is chosen per group."""
 

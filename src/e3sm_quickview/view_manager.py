@@ -426,8 +426,7 @@ class ViewManager(TrameComponent):
         if n_cols == 0:
             # Auto based on group size
             if self.state.layout_grouped:
-                for var_type in "smi":
-                    var_names = self._last_vars[var_type]
+                for var_type, var_names in self._last_vars.items():
                     total_size = len(var_names)
 
                     if total_size == 0:
