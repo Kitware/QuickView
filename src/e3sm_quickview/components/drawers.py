@@ -130,7 +130,7 @@ class FieldSelection(v3.VNavigationDrawer):
                         ),
                         size="small",
                         closable=True,
-                        click="variables_filter === vtype.name ? (variables_filter = '') : (variables_filter = vtype.name)",
+                        click="variables_filter === '\\x22' + vtype.name + '\\x22' ? (variables_filter = '') : (variables_filter = '\\x22' + vtype.name + '\\x22')",
                         click_close=(
                             "variables_selected = variables_selected.filter(id => variables_listing.find(v => v.id === id)?.type !== vtype.name)"
                         ),
