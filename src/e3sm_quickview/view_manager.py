@@ -293,6 +293,7 @@ class ViewManager(TrameComponent):
             cam.SetViewUp(*camera_state["view_up"])
         if "clipping_range" in camera_state:
             cam.SetClippingRange(*camera_state["clipping_range"])
+        self.pending_reset_camera = 0
         self.render()
 
     @controller.set("size_update")

@@ -53,7 +53,6 @@ def strip(state_json):
     """Drop the fields that legitimately differ between two exports."""
     content = json.loads(state_json)
     content.pop("origin")
-    content["layout"].pop("camera", None)
     return content
 
 
@@ -123,10 +122,13 @@ async def run_scenario(app, simulation):
         independent_band_top_color=[1.0, 0.0, 0.0, 1.0],
     )
     await settle(views)
+    app.view_manager.zoom(0.5)
+    app.view_manager.pan(1, -2)
     saved = strip(app.download_state())
     results["saved"] = saved
 
     # Move the session away from the saved state and turn probing on
+    app.view_manager.reset_camera()
     with s:
         s.continent_level = 2
         s.grid_interval = 30

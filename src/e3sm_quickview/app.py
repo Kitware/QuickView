@@ -537,8 +537,6 @@ class EAMApp(TrameApp):
         self.state.active_layout = state_content["layout"]["active"]
         self.state.active_tools = state_content["layout"]["tools"]
         self.state.compact_drawer = not state_content["layout"]["help"]
-        if "camera" in state_content["layout"]:
-            self.view_manager.set_camera_state(state_content["layout"]["camera"])
 
         # Extended layout properties (missing from older state files,
         # in which case the UI defaults apply)
@@ -552,6 +550,9 @@ class EAMApp(TrameApp):
         # Update filebrowser state
         with self.state:
             self.file_browser.set("state_loading", False)
+
+        # Restore zoom/pan last
+        self.view_manager.set_camera_state(layout.get("camera"))
 
     @controller.add_task("file_selection_load")
     async def data_loading_open(self, simulation, connectivity):
