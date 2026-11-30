@@ -31,17 +31,25 @@ screenshots:
   - name: map_projections.png
     page: map_related.md
     state: quickview-state_map_projections.json
+    viewport: [1400, 540]
+    frame: true
     steps:
       - *auto_zoom
       - click: ".qv-main-toolbar-buttons .v-list-item:has(.mdi-earth)"
-      - wait_for: ".v-overlay--active .v-overlay__content"
+      - wait_for:
+          ".v-overlay--active .v-overlay__content :text-is('Coastline
+          resolution')"
+      - mouse: [8, 8]
     clip:
       selector:
-        [".qv-main-toolbar-buttons", ".v-overlay--active .v-overlay__content"]
+        - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-earth)"
+        - ".v-overlay--active .v-overlay__content"
       from_left: true
       from_top: true
-      pad: 16
-    highlight: ".qv-main-toolbar-buttons .v-list-item:has(.mdi-earth)"
+      pad: 10
+    highlight:
+      - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-earth)"
+      - ".v-overlay--active .v-overlay__content"
 
   # --- Slice selection and animation (slice_selection.md) -------------------
   - name: slice_selection_panel.png
@@ -103,41 +111,76 @@ screenshots:
     page: map_related.md
     state: quickview-state_latlon_range_sliders.json
     viewport: [1300, 560]
+    frame: true
+    steps:
+      - wait_for: ".qv-toolbar-cropping .v-range-slider >> nth=1"
     clip: *app_content
+    highlight_pad: 6
     highlight:
-      - ".qv-toolbar-cropping .v-range-slider >> nth=0"
-      - ".qv-toolbar-cropping .v-range-slider >> nth=1"
+      - ".qv-toolbar-cropping .v-col:has(> .v-range-slider) >> nth=0 >>
+        :is(.v-label, .v-slider-track, .v-slider-thumb__surface)"
+      - ".qv-toolbar-cropping .v-col:has(> .v-range-slider) >> nth=1 >>
+        :is(.v-label, .v-slider-track, .v-slider-thumb__surface)"
       - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-web)"
 
   - name: map_center_spherical.png
     page: map_related.md
     state: quickview-state_map_center_spherical.json
-    viewport: [900, 640]
-    clip: *app_content
-    highlight: [".qv-toolbar-cropping .v-text-field"]
+    viewport: [900, 800]
+    frame: true
+    clip: &map_center_clip
+      selector:
+        - .qv-main-toolbar-buttons
+        - .qv-toolbar-layout
+        - .qv-toolbar-cropping
+        - ".v-card[data-field-name='AODALL']"
+      from_left: true
+      from_top: true
+      pad: 0
+    highlight_pad: 5
+    highlight:
+      &map_center_highlight ".qv-toolbar-cropping
+      .v-sheet:has(.mdi-image-filter-center-focus-strong) :is(.v-number-input,
+      .v-number-input .v-field-label--floating)"
     panels:
       - steps:
           - set: { spherical_center_lon: 0, spherical_center_lat: 0 }
+          - &map_center_wait
+            wait_for: ".qv-toolbar-cropping .v-number-input >> nth=1"
       - steps:
           - set: { spherical_center_lon: 20, spherical_center_lat: 20 }
+          - *map_center_wait
 
   - name: map_center_Robinson.png
     page: map_related.md
     state: quickview-state_map_center_Robinson.json
-    viewport: [900, 640]
-    clip: *app_content
-    highlight: [".qv-toolbar-cropping .v-text-field"]
+    viewport: [900, 800]
+    frame: true
+    clip: *map_center_clip
+    highlight_pad: 5
+    highlight: *map_center_highlight
     panels:
       - steps:
           - set: { spherical_center_lon: -180 }
+          - *map_center_wait
       - steps:
           - set: { spherical_center_lon: 70 }
+          - *map_center_wait
 
   - name: plot_background_color.png
     page: map_related.md
     state: quickview-state_plot_background_color.json
-    viewport: [760, 720]
-    clip: *app_content
+    viewport: [760, 650]
+    frame: true
+    clip:
+      selector:
+        - .qv-main-toolbar-buttons
+        - .qv-toolbar-layout
+        - ".v-card[data-field-name='AODALL']"
+        - ".v-overlay--active .v-overlay__content"
+      from_left: true
+      from_top: true
+      pad: 4
     panels:
       - steps:
           - press: "1" # one column: a single large view
@@ -145,7 +188,12 @@ screenshots:
           - press: "1"
           - click:
               ".qv-main-toolbar-buttons .v-list-item:has(.mdi-format-color-fill)"
-          - wait_for: ".v-overlay--active .v-list"
+          - click: ".v-overlay--active .v-list-item:has-text('Light Gray')"
+          - click:
+              ".qv-main-toolbar-buttons .v-list-item:has(.mdi-format-color-fill)"
+          - wait_for:
+              ".v-overlay--active .v-list-item:has-text('Deep Space Blue')"
+          - mouse: [8, 8]
         highlight:
           - ".v-overlay--active .v-list"
           - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-format-color-fill)"
