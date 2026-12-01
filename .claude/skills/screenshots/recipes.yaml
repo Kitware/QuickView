@@ -276,31 +276,69 @@ screenshots:
     page: saving_images.md
     state: quickview-state_image_download.json
     viewport: [1200, 700]
+    frame: true
     steps:
+      - eval: "() => { document.documentElement.style.fontSize = '120%'; }"
       - set: { active_tools: [] }
+      - wait_for: ".v-card[data-field-name='num_a1'] .mdi-camera-outline"
+      - wait_for: ".qv-main-toolbar-buttons .mdi-camera-outline"
+      - eval: |
+          () => {
+            const camera = document.querySelector(".v-card[data-field-name='num_a1'] .mdi-camera-outline");
+            const box = camera.getBoundingClientRect();
+            const arrow = document.createElement("div");
+            arrow.setAttribute("aria-hidden", "true");
+            Object.assign(arrow.style, {
+              position: "fixed",
+              left: (box.left + box.width / 2 - 2) + "px", top: (box.bottom + 1) + "px",
+              pointerEvents: "none", zIndex: "10000",
+            });
+            arrow.innerHTML = `
+              <svg width="32" height="41" viewBox="0 0 32 41">
+                <path d="M2 2 L29 23 L17 23 L22 35 L16 38 L11 26 L3 35 Z"
+                  fill="#ff350f" stroke="black" stroke-width="2.5" stroke-linejoin="round" />
+              </svg>`;
+            document.body.append(arrow);
+          }
     clip:
-      selector:
-        - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-view-module)"
-        - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-format-color-fill)"
-        - ".v-card[data-field-name] .mdi-camera-outline >> nth=0"
+      selector: ".v-card[data-field-name='num_a1']"
       from_left: true
-      pad: 12
-      extend: [0, 0, 140, 0]
+      pad: 0
+      # Retain the header and enough of the map to identify the view.
+      extend: [0, 0, -350, 0]
+    highlight_pad: 8
     highlight:
-      - ".qv-main-toolbar-buttons .v-list-item:has(.mdi-camera-outline)"
-      - ".v-card[data-field-name] .mdi-camera-outline >> nth=0"
+      - ".qv-main-toolbar-buttons .mdi-camera-outline"
 
   - name: animation_download.png
     page: saving_images.md
     state: quickview-state_animation_download.json
-    viewport: [1400, 560]
+    viewport: [1400, 590]
+    frame: true
     steps:
+      - eval: "() => { document.documentElement.style.fontSize = '120%'; }"
       - click: ".qv-toolbar-animation .mdi-download-multiple-outline"
-      - wait_for: ".v-overlay--active .v-list"
+      - wait_for: ".v-overlay--active .v-list :text-is('Export animation')"
+      - mouse: [8, 8]
+      # Give the icon more clearance while keeping its outline separate from the menu.
+      - eval: |
+          () => {
+            const icon = document.querySelector(".qv-toolbar-animation .mdi-download-multiple-outline");
+            const box = icon.getBoundingClientRect();
+            const outline = document.createElement("div");
+            outline.setAttribute("aria-hidden", "true");
+            Object.assign(outline.style, {
+              position: "fixed", left: (box.left - 4) + "px", top: (box.top - 4) + "px",
+              width: (box.width + 8) + "px", height: (box.height + 7) + "px",
+              boxSizing: "border-box", border: "2.5px solid #ff350f", borderRadius: "3px",
+              pointerEvents: "none", zIndex: "10000",
+            });
+            document.body.append(outline);
+          }
     clip: *app_content
+    highlight_pad: 2
     highlight:
       - ".v-overlay--active .v-list"
-      - ".qv-toolbar-animation .mdi-download-multiple-outline"
 
   - name: animation_scan_in_progress.png
     page: saving_images.md
