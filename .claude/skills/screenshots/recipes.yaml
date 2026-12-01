@@ -223,31 +223,53 @@ screenshots:
     clip: viewport
 
   # --- Cursor probe (cursor_probe.md) ---------------------------------------
-  - name: cursor_probe_icons_in_viewport.png
+  - name: cursor_probe.png
     page: cursor_probe.md
-    state: quickview-state_single_view_pop-up_panel.json
-    viewport: [760, 560]
+    state: quickview-state_cursor_probe.json
+    viewport: [1280, 800]
+    frame: true
     steps:
-      - set: { active_tools: [] }
+      - eval: "() => { document.documentElement.style.fontSize = '120%'; }"
+      - wait_for:
+          ".v-card[data-field-name='LHFLX'] .mdi-cursor-default-click-outline"
+      - click:
+          ".v-card[data-field-name='LHFLX']
+          button:has(.mdi-cursor-default-click-outline)"
+      # Probe near 60°E, 15°N in the LHFLX map.
+      - mouse:
+          &cursor_probe_point {
+            selector: ".v-card[data-field-name='LHFLX']",
+            x: 0.649,
+            y: 0.407,
+          }
+      # Browser screenshots omit the system pointer. Mark the actual click.
+      - eval: |
+          () => {
+            document.addEventListener("click", ({ clientX, clientY }) => {
+              const pointer = document.createElement("div");
+              pointer.setAttribute("aria-hidden", "true");
+              Object.assign(pointer.style, {
+                position: "fixed", left: (clientX - 2) + "px", top: (clientY - 2) + "px",
+                pointerEvents: "none", zIndex: "10000",
+              });
+              pointer.innerHTML = `
+                <svg width="21" height="27" viewBox="-2 -2 21 27">
+                  <path d="M0 0 L17 15 L10 15 L13 22 L10 23 L7 16 L0 21 Z"
+                    fill="white" stroke="#ff350f" stroke-width="2" stroke-linejoin="round" />
+                </svg>`;
+              document.body.append(pointer);
+            }, { capture: true, once: true });
+          }
+      - click: *cursor_probe_point
+      - wait_for: ".v-overlay--active table tbody tr:visible >> nth=9"
     clip: *app_content
+    highlight_pad: 5
     highlight:
       - [
-          ".v-card[data-field-name='PBLH'] .mdi-cursor-default-click-outline",
-          ".v-card[data-field-name='PBLH'] .mdi-cursor-default-gesture-outline",
+          ".v-card[data-field-name='LHFLX'] .mdi-cursor-default-click-outline",
+          ".v-card[data-field-name='LHFLX'] .mdi-cursor-default-gesture-outline",
         ]
-
-  - name: cursor_probe_information_panel.png
-    page: cursor_probe.md
-    state: quickview-state_single_view_pop-up_panel.json
-    viewport: [1200, 800]
-    steps:
-      - set: { active_tools: [], picking_mode: hover }
-      - mouse: { selector: ".v-card[data-field-name='PBLH']", x: 0.5, y: 0.45 }
-      - mouse: { selector: ".v-card[data-field-name='PBLH']", x: 0.52, y: 0.42 }
-      - wait_for: ".v-overlay--active table"
-    clip:
-      selector: ".v-overlay--active table"
-      pad: 0
+      - ".v-overlay--active table"
 
   # --- Saving images (saving_images.md) -------------------------------------
   - name: image_download.png

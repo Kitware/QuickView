@@ -1,0 +1,330 @@
+{
+  "origin": {
+    "user": "huiwan",
+    "created": "2026-11-30 16:11:39.950596",
+    "comment": ""
+  },
+  "files": {
+    "simulation": "/global/cfs/cdirs/m4359/www/huiwan/vis/202508_EAM_QuickView_test_data/small/EAMv2_ne30pg2_small_cld.nc",
+    "connectivity": "/global/cfs/cdirs/m4359/www/huiwan/vis/202508_EAM_QuickView_test_data/connectivity/connectivity_ne30pg2_TEMPEST.scrip.nc"
+  },
+  "variables-selection": [
+    "AEROD_v",
+    "AODALL",
+    "CCN3",
+    "CLDICE",
+    "CLDLIQ",
+    "CLDLOW",
+    "LHFLX",
+    "area",
+    "PBLH"
+  ],
+  "layout": {
+    "aspect-ratio": 0.5,
+    "grouped": false,
+    "active": "auto_layout",
+    "tools": [],
+    "help": false,
+    "camera": {
+      "zoom": 10007737.646871885,
+      "position": [
+        0.0,
+        0.0,
+        77928734.37784009
+      ],
+      "focal_point": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "view_up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "clipping_range": [
+        76153676.64319791,
+        80351134.0262784
+      ]
+    },
+    "grid-interval": 30,
+    "bg-color": [
+      0.502,
+      0.502,
+      0.502
+    ],
+    "map-center-lon": 0,
+    "map-center-lat": 0
+  },
+  "data-selection": {
+    "crop_longitude": [
+      -180,
+      180
+    ],
+    "crop_latitude": [
+      -90,
+      90
+    ],
+    "projection": [
+      "Mollweide"
+    ],
+    "animation_track": "lev",
+    "lev_idx": 45
+  },
+  "views": [
+    {
+      "type": [
+        "time",
+        "ncol"
+      ],
+      "name": "AEROD_v",
+      "config": {
+        "order": 1,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          0.01560751162469387,
+          1.4347684383392334
+        ],
+        "color_value_min": "0.01560751162469387",
+        "color_value_max": "1.4347684383392334"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "ncol"
+      ],
+      "name": "AODALL",
+      "config": {
+        "order": 2,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          0.00851045548915863,
+          2.8689844608306885
+        ],
+        "color_value_min": "0.00851045548915863",
+        "color_value_max": "2.8689844608306885"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "ncol"
+      ],
+      "name": "CLDLOW",
+      "config": {
+        "order": 3,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          0,
+          1
+        ],
+        "color_value_min": "0.0",
+        "color_value_max": "1.0"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "ncol"
+      ],
+      "name": "LHFLX",
+      "config": {
+        "order": 4,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          -105.58490753173828,
+          624.25732421875
+        ],
+        "color_value_min": "-105.58490753173828",
+        "color_value_max": "624.25732421875"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "ncol"
+      ],
+      "name": "PBLH",
+      "config": {
+        "order": 8,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          69.74378967285156,
+          2957.526611328125
+        ],
+        "color_value_min": "69.74378967285156",
+        "color_value_max": "2957.526611328125"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "lev",
+        "ncol"
+      ],
+      "name": "CCN3",
+      "config": {
+        "order": 5,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          0.06323783099651337,
+          119.6465835571289
+        ],
+        "color_value_min": "0.06323783099651337",
+        "color_value_max": "119.6465835571289"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "lev",
+        "ncol"
+      ],
+      "name": "CLDICE",
+      "config": {
+        "order": 6,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          5.2008109579962355e-37,
+          0.0006571849226020277
+        ],
+        "color_value_min": "5.2008109579962355e-37",
+        "color_value_max": "0.0006571849226020277"
+      }
+    },
+    {
+      "type": [
+        "time",
+        "lev",
+        "ncol"
+      ],
+      "name": "CLDLIQ",
+      "config": {
+        "order": 7,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          0.0,
+          0.0002916165394708514
+        ],
+        "color_value_min": "0.0",
+        "color_value_max": "0.0002916165394708514"
+      }
+    },
+    {
+      "type": [
+        "ncol"
+      ],
+      "name": "area",
+      "config": {
+        "order": 9,
+        "size": 4,
+        "offset": 0,
+        "break_row": false
+      },
+      "colormap": {
+        "preset": "BuGnYl",
+        "invert": false,
+        "color_blind": false,
+        "use_log_scale": "linear",
+        "discrete_log": false,
+        "n_discrete_colors": 4,
+        "override_range": false,
+        "color_range": [
+          0.0004909351566059438,
+          0.0006852333184022564
+        ],
+        "color_value_min": "0.0004909351566059438",
+        "color_value_max": "0.0006852333184022564"
+      }
+    }
+  ]
+}

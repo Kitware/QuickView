@@ -211,7 +211,21 @@ def run_steps(page, steps: list[dict]):
     for step in steps or []:
         (kind, value), *_ = step.items()
         if kind == "click":
-            locate(page, value).click()
+            if isinstance(value, dict):
+                target = locate(page, value["selector"])
+                box = target.bounding_box()
+                if box is None:
+                    raise RuntimeError(
+                        f"click target is not visible: {value['selector']}"
+                    )
+                target.click(
+                    position={
+                        "x": box["width"] * value.get("x", 0.5),
+                        "y": box["height"] * value.get("y", 0.5),
+                    }
+                )
+            else:
+                locate(page, value).click()
         elif kind == "dblclick":
             locate(page, value).dblclick()
         elif kind == "hover":
