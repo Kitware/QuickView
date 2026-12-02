@@ -293,10 +293,7 @@ def test_save_state_file(with_views):
 
 
 def test_upload_state_file(with_views, tmp_path):
-    with with_views.page.expect_download() as info:
-        with_views.press("e")
-        with_views.page.keyboard.press("Enter")
-    state = json.loads(info.value.path().read_text())
+    state = json.loads(with_views.save_state())
     state["variables-selection"] = ["PS"]
     state["views"] = [v for v in state["views"] if v["name"] == "PS"]
     state["layout"]["grouped"] = False
@@ -314,11 +311,8 @@ def test_upload_state_file(with_views, tmp_path):
 
 @pytest.mark.parametrize("mode", ["hover", "click"])
 def test_loading_a_state_turns_the_probe_off(with_views, mode, tmp_path):
-    with with_views.page.expect_download() as info:
-        with_views.press("e")
-        with_views.page.keyboard.press("Enter")
     path = tmp_path / "state.json"
-    path.write_text(info.value.path().read_text())
+    path.write_text(with_views.save_state())
     with_views.set_state(picking_mode=mode)
     with with_views.page.expect_file_chooser() as chooser:
         with_views.press("i")
