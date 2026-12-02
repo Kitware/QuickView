@@ -23,6 +23,9 @@ playwright_api = pytest.importorskip("playwright.sync_api")
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "guides" / "quickview"
 STARTUP_TIMEOUT = 120
+# Reading the files is slow on loaded CI runners: allow more than the
+# default 30s for the waits that depend on it.
+LOAD_TIMEOUT = 90_000
 
 
 def pytest_collection_modifyitems(items):
@@ -148,7 +151,7 @@ class App:
             1
         ).fill(str(connectivity))
         dialog.get_by_role("button", name="Load files").click()
-        self.wait_state("s.variables_listing.length > 0")
+        self.wait_state("s.variables_listing.length > 0", timeout=LOAD_TIMEOUT)
         self.wait_idle()
 
     def load_variables(self, *names):
@@ -156,10 +159,19 @@ class App:
         button = self.page.locator(".qv-variable-selection button").first
         playwright_api.expect(button).to_be_enabled()
         button.click()
-        self.wait_state("s.variables_loaded && !s.loading")
+        self.wait_state("s.variables_loaded && !s.loading", timeout=LOAD_TIMEOUT)
         for name in names:
             self.view(name).wait_for()
         self.wait_idle()
+
+    def save_state(self):
+        """Save the state with the E shortcut; returns the downloaded JSON text."""
+        self.press("e")
+        dialog = self.page.locator(".v-dialog", has_text="Save QuickView State file")
+        playwright_api.expect(dialog).to_be_visible()
+        with self.page.expect_download() as info:
+            dialog.get_by_role("button", name="Save").click()
+        return info.value.path().read_text()
 
     def view(self, name):
         return self.page.locator(f".v-card[data-field-name='{name}']")
@@ -205,7 +217,7 @@ def app(start):
 def loaded(start, simulation, connectivity):
     """QuickView started with ``--data`` / ``--conn``, no variable selected."""
     app = start("--data", simulation, "--conn", connectivity)
-    app.wait_state("s.variables_listing.length > 0")
+    app.wait_state("s.variables_listing.length > 0", timeout=LOAD_TIMEOUT)
     app.wait_idle()
     return app
 
