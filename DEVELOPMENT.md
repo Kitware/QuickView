@@ -64,15 +64,28 @@ pre-commit run --all-files
 
 ## Tests
 
-Tests live under `tests/` and use `pytest` (part of the `dev` extra). They start
-the application headless on small generated data, so they need the same
+Tests live under `tests/` and use `pytest` (part of the `dev` extra). They check
+the application flow described in the user guide (`docs/guides`), one test
+module per guide page, on small generated data, so they need the same
 ParaView-enabled environment as the application itself.
+
+- `tests/test_*.py` run the application headless, without a browser.
+- `tests/ui/` start `quickview` and drive it in headless Chromium with
+  [Playwright](https://playwright.dev/python/) (keyboard shortcuts, toolbar,
+  dialogs, filter box, downloads...). They are skipped when Playwright is not
+  installed, and can be deselected with `-m "not ui"`.
 
 ```sh
 # Conda environment
 pip install -e ".[dev]"
+python -m playwright install chromium  # once, for tests/ui
 python -m pytest
+python -m pytest -m "not ui"           # skip the browser tests (faster)
 
 # uv environment with a downloaded ParaView (macOS example)
 /Applications/ParaView-6.2.1.app/Contents/bin/pvpython --venv .venv -m pytest
 ```
+
+A test marked `xfail` records a known mismatch between the guide and the
+application; it fails as soon as the application is fixed (`strict=True`), so
+the marker has to be removed together with the fix.
