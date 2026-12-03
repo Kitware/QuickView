@@ -196,6 +196,8 @@ def start(browser, data_dir):
         page = context.new_page()
         page.set_default_timeout(30_000)
         page.goto(server.url)
+        # The client is connected once it has fetched the server state
+        page.wait_for_function("() => window.trame?.state?.ready")
         page.locator(".qv-main-toolbar").wait_for()
         page.wait_for_function("() => window.trame?.utils?.quickview")
         return App(page, server)
