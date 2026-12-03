@@ -54,6 +54,7 @@ def browser():
 class QuickViewServer:
     def __init__(self, cwd, *args):
         env = {k: v for k, v in os.environ.items() if k != "TRAME_ARGS"}
+        env["PYTHONUNBUFFERED"] = "1"  # server output in failure reports
         self.process = subprocess.Popen(
             [
                 sys.executable,
@@ -217,9 +218,45 @@ def app(start):
 def loaded(start, simulation, connectivity):
     """QuickView started with ``--data`` / ``--conn``, no variable selected."""
     app = start("--data", simulation, "--conn", connectivity)
-    app.wait_state("s.variables_listing.length > 0", timeout=LOAD_TIMEOUT)
+    try:
+        app.wait_state("s.variables_listing.length > 0", timeout=LOAD_TIMEOUT)
+    except playwright_api.TimeoutError:
+        pytest.fail(diagnose_missing_listing(app))
     app.wait_idle()
     return app
+
+
+def diagnose_missing_listing(app):
+    """Why the variable list never reached the browser (seen on CI only).
+
+    Reloading the page fetches the whole state again: if the list shows up
+    then, the server had it and the update to the browser got lost.
+    """
+    keys = ["variables_listing", "pv_files_loading", "pv_files_error", "trame__busy"]
+
+    def client_state():
+        return app.page.evaluate(
+            """(keys) => Object.fromEntries(keys.map((k) => {
+                const v = window.trame.state.get(k);
+                return [k, Array.isArray(v) ? `${v.length} items` : v];
+            }))""",
+            keys,
+        )
+
+    report = [f"Before reload: {client_state()}"]
+    alive = app.server.process.poll() is None
+    report.append(f"Server process alive: {alive}")
+    if alive:
+        try:
+            app.page.reload()
+            app.page.wait_for_function("() => window.trame?.utils?.quickview")
+            app.page.wait_for_timeout(2000)
+            report.append(f"After reload: {client_state()}")
+        except playwright_api.Error as e:
+            report.append(f"Reload failed: {e}")
+    report.append("Server output (last 100 lines):")
+    report.append("".join(app.server.output[-100:]))
+    return "\n".join(report)
 
 
 @pytest.fixture
